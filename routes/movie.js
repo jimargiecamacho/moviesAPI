@@ -1,0 +1,22 @@
+//[SECTION] Activity: Dependencies and Modules
+const express = require("express");
+const movieController = require("../controllers/movie");
+const auth = require("../auth");
+
+const {verify, verifyAdmin} = auth;
+
+//[SECTION] Activity: Routing Component
+const router = express.Router();
+
+router.post("/addMovie", verify, verifyAdmin, movieController.addMovie);
+router.get("/getMovies", verify, movieController.getAllMovies);
+router.get("/getMovie/:id", verify, movieController.getMovieById);
+router.patch("/updateMovie/:id", verify, verifyAdmin, movieController.updateMovie);
+router.delete("/deleteMovie/:id", verify, verifyAdmin, movieController.deleteMovie);
+router.patch("/addComment/:id", verify, movieController.addMovieComment);
+router.get("/getComments/:id", verify, movieController.getMovieComments);
+
+
+//[SECTION] Activity: Export Route System
+// Allows us to export the "router" object that will be accessed in our "index.js" file
+module.exports = router;

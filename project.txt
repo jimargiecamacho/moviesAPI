@@ -1,0 +1,79 @@
+Objective: ExpressJS API - Movie Catalog System
+
+1. What is the main objective of the project?
+    - ExpressJS API - Movie Catalog System with Simple CRUD functionalities
+
+2. Who are the target users of the application?
+    - Movie Goers
+
+3. What are the core features or functionalities required?
+
+    - Basic CRUD operations for Admin for managing movies (Create, Read, Update, Delete).
+        - Authenticated admin ability to add a new movie.
+        - Authenticated admin to update an existing movies.
+        - Authenticated admin to delete a movie.
+        - Authenticated user ability to get all movies.
+        - Authenticated user ability to get movie by id.
+        - Authenticated user ability to add comment in a movie.
+        - Authenticated user ability to get comments from a movie.
+
+4. What data will the application need to store and manage?
+
+    - Movie
+        - title
+        - director
+        - year
+        - description
+        - genre
+        - comments
+
+    - User information 
+        - email
+        - password
+
+5. Are there any specific technical requirements or constraints?
+
+    - Express.js API.
+    - MongoDB with Mongoose for data storage and management.
+    - RESTful Architecture.
+
+6. What are the security and authentication requirements?
+
+    - Token-based Authentication (JWT).
+    - Brcypt hash
+
+7. What are your routes and controllers?
+
+    Routes:
+
+    User
+
+    POST /users/login - User login route.
+    POST /users/register - User registration route.
+
+    Movie Routes:
+
+    post /addMovie - add a new movie
+    get /getMovies- get all movies
+    get /getMovie/:id - gt a movie by id
+    patch /updateMovie/:id - update a movie
+    delete /deleteMovie/:id - delete a movie
+    patch /addComment/:id - add a comment for a movie
+    get /getComments/:id - get comments from a movie
+
+    Controllers:
+
+    User Controller:
+
+    login
+    register
+
+    Movie Controller:
+
+    addMovie
+    getAllMovies
+    getMovieById
+    updateMovie
+    deleteMovie
+    addMovieComment
+    getMovieComments
