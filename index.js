@@ -1,5 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const cors = require("cors");
 
 //Routes Middleware
 const movieRoutes = require("./routes/movie");
@@ -10,6 +11,7 @@ require('dotenv').config();
 // Server setup
 const app = express();
 // const port = 4000;
+app.use(cors());
 app.use(express.json());
 
 // Database connection

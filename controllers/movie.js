@@ -72,10 +72,10 @@ module.exports.addMovieComment = (req, res) => {
   }
 
   const newComment = {
-    text: req.body.comments, // expecting { "comments": "..." }
-    userId: req.user.id,
-    date: new Date()
-  };
+  text: req.body.comment,  // ✅ now matches frontend
+  userId: req.user.id,
+  date: new Date()
+};
 
   Movie.findByIdAndUpdate(
     req.params.id,

@@ -8,9 +8,11 @@ const {verify, verifyAdmin} = auth;
 //[SECTION] Activity: Routing Component
 const router = express.Router();
 
+router.get("/getMovies", movieController.getAllMovies);
+router.get("/getMovie/:id", movieController.getMovieById);
+
+// Protected Routes
 router.post("/addMovie", verify, verifyAdmin, movieController.addMovie);
-router.get("/getMovies", verify, movieController.getAllMovies);
-router.get("/getMovie/:id", verify, movieController.getMovieById);
 router.patch("/updateMovie/:id", verify, verifyAdmin, movieController.updateMovie);
 router.delete("/deleteMovie/:id", verify, verifyAdmin, movieController.deleteMovie);
 router.patch("/addComment/:id", verify, movieController.addMovieComment);

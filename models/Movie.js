@@ -46,6 +46,11 @@ const movieSchema = new mongoose.Schema({
     required: [true, 'Movie Genre is Required'],
     trim: true
   },
+  image: {
+    type: String,
+    default: "default.png" // fallback if no image is provided
+  },
+  
   comments: [commentSchema], // ✅ embedded subdocs
   dateAdded: {
     type: Date,
